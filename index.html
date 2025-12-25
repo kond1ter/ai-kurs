@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ассистент по рыбалке</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        display: flex;
+        justify-content: center;
+        margin: 0;
+        height: 100vh;
+        padding: 32px 0;
+      }
+
+      .chat {
+        width: 900px;
+        background: #fff;
+        border-radius: 8px;
+        padding: 16px;
+        gap: 16px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+      }
+
+      h3 {
+        margin: 0;
+      }
+
+      .messages {
+        overflow-y: auto;
+        flex: 1;
+        padding-right: 16px;
+      }
+
+      .msg {
+        margin-bottom: 10px;
+      }
+
+      .user {
+        color: #1a73e8;
+      }
+
+      .assistant {
+        color: #333;
+      }
+
+      img {
+        max-width: 50%;
+        margin-top: 6px;
+        border-radius: 6px;
+      }
+
+      .controls {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        height: 40px;
+      }
+
+      input[type="text"] {
+        flex: 1;
+        padding: 6px;
+        height: 100%;
+      }
+
+      button {
+        background-color: #1a73e8;
+        border: none;
+        color: #fff;
+        border-radius: 4px;
+        cursor: pointer;
+        padding: 0 12px;
+        height: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="chat">
+      <h3>🐟 Ассистент по рыбалке</h3>
+
+      <div class="messages" id="messages"></div>
+
+      <form id="form" class="controls">
+        <input type="text" id="text" placeholder="Введите запрос..." />
+        <button type="submit">Отправить</button>
+      </form>
+    </div>
+
+    <script>
+      const messagesDiv = document.getElementById("messages");
+
+      function addMessage(role, content) {
+        if (!content) return;
+
+        const div = document.createElement("div");
+        div.className = "msg " + role;
+
+        const p = document.createElement("p");
+        p.innerHTML = content;
+        div.appendChild(p);
+
+        messagesDiv.appendChild(div);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      }
+
+      async function send() {
+        const text = document.getElementById("text").value;
+        if (!text) return;
+
+        const formData = new FormData();
+        if (text) formData.append("text", text);
+        if (text) addMessage("user", text);
+
+        document.getElementById("text").value = "";
+
+        const response = await fetch("http://localhost:5000/chat", {
+          method: "POST",
+          body: formData,
+        });
+
+        const data = await response.json();
+
+        addMessage("assistant", data.answer);
+      }
+
+      document.getElementById("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        send();
+      });
+    </script>
+  </body>
+</html>

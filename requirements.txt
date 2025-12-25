@@ -1,0 +1,15 @@
+flask
+flask-cors
+requests
+beautifulsoup4
+langchain
+langchain-community
+langchain-core
+langchain-gigachat
+sentence-transformers
+faiss-cpu
+Pillow
+duckduckgo-search
+ddgs
+rank_bm25
+markdown
